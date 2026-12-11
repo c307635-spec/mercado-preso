@@ -68,10 +68,22 @@
                         <h2 class="h6 fw-semibold mb-1">{{ produto.nome }}</h2>
                         <p class="small text-secondary mb-2">Vendido por {{ produto.vendedor }}</p>
                         <p class="small text-muted mb-3">{{ produto.descricao|truncatewords:20 }}</p>
-                        <a class="btn btn-ml-primary mt-auto w-100"
-                           href="{{ produto.get_absolute_url }}">
-                            Comprar
-                        </a>
+                        <div class="mt-auto d-grid gap-2">
+                            <button type="button"
+                                    class="btn btn-ml-primary w-100"
+                                    data-add-cart
+                                    data-id="{{ produto.id }}"
+                                    data-nome="{{ produto.nome }}"
+                                    data-preco="{{ produto.preco|stringformat:'f' }}"
+                                    data-imagem="{% if produto.imagem %}{{ produto.imagem.url }}{% elif produto.imagem_url %}{{ produto.imagem_url }}{% endif %}"
+                                    data-url="{{ produto.get_absolute_url }}">
+                                <i class="bi bi-cart-plus me-1"></i>Pôr no carrinho
+                            </button>
+                            <a class="btn btn-outline-secondary btn-sm w-100"
+                               href="{{ produto.get_absolute_url }}">
+                                Ver produto
+                            </a>
+                        </div>
                     </div>
                 </article>
             </div>

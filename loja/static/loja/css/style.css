@@ -183,3 +183,11 @@ main {
 #produtoCarousel .carousel-control-next {
     width: 3.5rem;
 }
+
+.cart-item-img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    background: #F7F7F7;
+    border-radius: 6px;
+}

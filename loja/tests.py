@@ -36,6 +36,8 @@ class LojaTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Controle Sem Fio Gamer Pro")
         self.assertContains(response, "Fone de Ouvido Bluetooth ANC")
+        self.assertContains(response, 'href="/criar/"')
+        self.assertContains(response, "Pôr no carrinho")
         self.assertNotContains(response, "Política de trocas")
         self.assertNotContains(response, "didátic")
 
@@ -50,8 +52,27 @@ class LojaTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Controle Sem Fio Gamer Pro")
         self.assertContains(response, "189,90")
+        self.assertContains(response, "Pôr no carrinho")
         self.assertNotContains(response, "Política de trocas")
         self.assertNotContains(response, "didátic")
+
+    def test_criar_produto_get_e_post_slug_unico(self):
+        response_get = self.client.get(reverse("loja:criar"))
+        self.assertEqual(response_get.status_code, 200)
+        self.assertContains(response_get, "Criar novo produto")
+
+        dados = {
+            "nome": "Caneca Teste",
+            "vendedor": "Minha Loja",
+            "preco": "45.00",
+            "descricao": "Caneca muito resistente.",
+            "estilo_card": Produto.EstiloCard.VERDE,
+        }
+        r1 = self.client.post(reverse("loja:criar"), dados)
+        self.assertRedirects(r1, "/comprar/caneca-teste/")
+
+        r2 = self.client.post(reverse("loja:criar"), dados)
+        self.assertRedirects(r2, "/comprar/caneca-teste-2/")
 
     def test_admin_login_status_200(self):
         response = self.client.get(reverse("admin:login"))

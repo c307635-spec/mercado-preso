@@ -34,8 +34,19 @@
                     <h2 class="h6 fw-bold text-uppercase text-secondary">Descrição</h2>
                     <p class="mb-4">{{ produto.descricao }}</p>
 
-                    <div class="d-grid gap-2 d-sm-flex">
-                        <button type="button" class="btn btn-ml-primary btn-lg flex-fill" data-bs-toggle="modal" data-bs-target="#modalCompra">
+                    <div class="d-grid gap-2 d-sm-flex flex-wrap">
+                        <button type="button"
+                                class="btn btn-ml-primary btn-lg flex-fill"
+                                data-add-cart
+                                data-open-drawer="true"
+                                data-id="{{ produto.id }}"
+                                data-nome="{{ produto.nome }}"
+                                data-preco="{{ produto.preco|stringformat:'f' }}"
+                                data-imagem="{% if produto.imagem %}{{ produto.imagem.url }}{% elif produto.imagem_url %}{{ produto.imagem_url }}{% endif %}"
+                                data-url="{{ produto.get_absolute_url }}">
+                            <i class="bi bi-cart-plus me-1"></i>Pôr no carrinho
+                        </button>
+                        <button type="button" class="btn btn-outline-primary btn-lg" data-bs-toggle="modal" data-bs-target="#modalCompra">
                             Comprar agora
                         </button>
                         <a class="btn btn-outline-secondary btn-lg" href="{% url 'loja:lista' %}">
