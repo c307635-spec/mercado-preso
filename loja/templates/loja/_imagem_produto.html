@@ -1,0 +1,17 @@
+{% if produto.imagem %}
+    <img class="w-100 h-100 object-fit-contain p-2"
+         src="{{ produto.imagem.url }}"
+         alt="Imagem de {{ produto.nome }}"
+         loading="lazy">
+{% elif produto.imagem_url %}
+    <img class="w-100 h-100 object-fit-contain p-2"
+         src="{{ produto.imagem_url }}"
+         alt="Imagem de {{ produto.nome }}"
+         loading="lazy">
+{% else %}
+    <div class="w-100 h-100 d-flex flex-column justify-content-center align-items-center text-center text-white p-4 card-{{ produto.estilo_card }}">
+        <span class="small text-uppercase opacity-75 mb-2">Mercado Preso</span>
+        <span class="h4 fw-bold mb-2">{{ produto.nome }}</span>
+        <span class="small opacity-90">{{ produto.vendedor }}</span>
+    </div>
+{% endif %}

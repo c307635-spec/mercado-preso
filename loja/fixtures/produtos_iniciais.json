@@ -1,0 +1,86 @@
+[
+{
+  "model": "loja.produto",
+  "pk": 7,
+  "fields": {
+    "nome": "Camiseta Preta Ciclo Eleitoral",
+    "vendedor": "Loja Oficial",
+    "slug": "camiseta-preta-ciclo-eleitoral",
+    "descricao": "Camiseta preta 100% algodão fio 30.1 penteado com estampa exclusiva 'Ciclo Eleitoral' em alta definição e cores vivas que não desbotam na lavagem. Modelagem confortável com gola reforçada, perfeita para o dia a dia ou para presentear quem curte humor brasileiro.",
+    "preco": "59.90",
+    "imagem": "produtos/camiseta-preta-ciclo-eleitoral.jpg",
+    "imagem_url": "",
+    "estilo_card": "azul"
+  }
+},
+{
+  "model": "loja.produto",
+  "pk": 8,
+  "fields": {
+    "nome": "Camiseta Branca Ciclo Eleitoral",
+    "vendedor": "Loja Oficial",
+    "slug": "camiseta-branca-ciclo-eleitoral",
+    "descricao": "Camiseta branca leve e respirável em algodão premium 30.1 com a estampa 'Ciclo Eleitoral' nítida e durável. Caimento moderno que combina com qualquer visual casual — ideal para quem gosta de estilo descontraído e bom humor.",
+    "preco": "59.90",
+    "imagem": "produtos/camiseta-branca-ciclo-eleitoral.jpg",
+    "imagem_url": "",
+    "estilo_card": "azul"
+  }
+},
+{
+  "model": "loja.produto",
+  "pk": 9,
+  "fields": {
+    "nome": "Camiseta Vermelha Meme Eleitoral",
+    "vendedor": "Loja Oficial",
+    "slug": "camiseta-vermelha-meme-eleitoral",
+    "descricao": "Camiseta vermelha vibrante em tecido macio 100% algodão com estampa divertida que garante boas risadas por onde você passa. Costura reforçada, toque suave na pele e excelente opção de presente criativo para amigos.",
+    "preco": "54.90",
+    "imagem": "produtos/camiseta-vermelha-meme-eleitoral.jpg",
+    "imagem_url": "",
+    "estilo_card": "terracota"
+  }
+},
+{
+  "model": "loja.produto",
+  "pk": 10,
+  "fields": {
+    "nome": "Camiseta Preta Meme Eleitoral",
+    "vendedor": "Loja Oficial",
+    "slug": "camiseta-preta-meme-eleitoral",
+    "descricao": "Camiseta preta de algodão penteado com estampa humorística de alto contraste e acabamento resistente. Confortável, estilosa e feita para quem não perde a piada — envio rápido para todo o Brasil.",
+    "preco": "54.90",
+    "imagem": "produtos/camiseta-preta-meme-eleitoral.jpg",
+    "imagem_url": "",
+    "estilo_card": "roxo"
+  }
+},
+{
+  "model": "loja.produto",
+  "pk": 11,
+  "fields": {
+    "nome": "Caneca Branca Meme na Praia",
+    "vendedor": "Loja Oficial",
+    "slug": "caneca-branca-meme-praia",
+    "descricao": "Caneca de porcelana premium de 325 ml com estampa panorâmica em alta definição nos dois lados e brilho intenso. Resistente ao micro-ondas e à lava-louças, perfeita para começar o dia tomando café ou chá dando boas risadas.",
+    "preco": "39.90",
+    "imagem": "produtos/caneca-branca-meme-praia.jpg",
+    "imagem_url": "",
+    "estilo_card": "verde"
+  }
+},
+{
+  "model": "loja.produto",
+  "pk": 12,
+  "fields": {
+    "nome": "Caneca Seja Forte! Meme Festa",
+    "vendedor": "Loja Oficial",
+    "slug": "caneca-seja-forte-meme",
+    "descricao": "Caneca de cerâmica 325 ml com alça preta e a frase motivacional mais sincera da internet: 'Seja Forte! Eles não iriam querer te ver triste!'. Estampa durável, ideal para a mesa do trabalho, estudos ou presente criativo.",
+    "preco": "42.90",
+    "imagem": "produtos/caneca-seja-forte-meme.jpg",
+    "imagem_url": "",
+    "estilo_card": "verde"
+  }
+}
+]

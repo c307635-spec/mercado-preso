@@ -1,0 +1,18 @@
+{% extends "loja/base.html" %}
+
+{% block title %}Página não encontrada | Mercado Preso{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <section class="card border-0 shadow-sm text-center p-4 p-md-5 mx-auto" style="max-width: 600px;" aria-labelledby="erro-titulo">
+        <div class="card-body">
+            <p class="display-1 fw-bold text-primary mb-0">404</p>
+            <h1 id="erro-titulo" class="h2 mt-3">Não encontramos essa página</h1>
+            <p class="text-secondary mt-3">
+                O endereço pode estar incorreto ou o conteúdo pode ter sido removido.
+            </p>
+            <a class="btn btn-ml-primary mt-3" href="{% url 'loja:lista' %}">Ver produtos</a>
+        </div>
+    </section>
+</div>
+{% endblock %}

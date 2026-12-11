@@ -1,0 +1,94 @@
+{% extends "loja/base.html" %}
+{% load static %}
+
+{% block title %}Produtos | Mercado Preso{% endblock %}
+
+{% block content %}
+<section class="ml-promo-banner py-4 py-lg-5 mb-2">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <div class="ml-hero-glass rounded-4 p-4 p-lg-5 text-white">
+                    <span class="badge rounded-pill text-bg-warning text-dark fw-bold text-uppercase mb-3 px-3 py-2">
+                        Ofertas em destaque
+                    </span>
+                    <h1 class="display-4 fw-bold mb-3">Mercado Preso</h1>
+                    <p class="lead mb-4 opacity-90">
+                        Produtos que deveriam estar presos!
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge rounded-pill text-bg-success px-3 py-2">
+                            <i class="bi bi-truck me-1"></i>Frete grátis
+                        </span>
+                        <span class="badge rounded-pill text-bg-light text-dark px-3 py-2">
+                            <i class="bi bi-shield-check me-1"></i>Compra segura
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="ml-hero-photo-wrap rounded-4 overflow-hidden shadow-lg">
+                    <img
+                        src="{% static 'loja/img/moto-fundo.jpg' %}"
+                        alt="Mercado Preso"
+                        class="ml-hero-photo w-100"
+                    >
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-3">
+    {% if query %}
+        <div class="d-flex align-items-center justify-content-between bg-white rounded-3 shadow-sm p-3 mb-4">
+            <span class="mb-0">
+                Resultados para: <strong>"{{ query }}"</strong>
+            </span>
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'loja:lista' %}">
+                Limpar busca
+            </a>
+        </div>
+    {% endif %}
+
+    <div class="row g-4">
+        {% for produto in produtos %}
+            <div class="col-sm-6 col-lg-4 col-xl-3">
+                <article class="card ml-card h-100">
+                    <a href="{{ produto.get_absolute_url }}" class="text-decoration-none">
+                        <div class="ratio ratio-1x1 ml-cover-box">
+                            {% include "loja/_imagem_produto.html" with produto=produto %}
+                        </div>
+                    </a>
+                    <div class="card-body d-flex flex-column">
+                        <p class="ml-price mb-1">R$ {{ produto.preco }}</p>
+                        <p class="ml-free-shipping mb-2">
+                            <i class="bi bi-lightning-fill"></i> Frete grátis
+                        </p>
+                        <h2 class="h6 fw-semibold mb-1">{{ produto.nome }}</h2>
+                        <p class="small text-secondary mb-2">Vendido por {{ produto.vendedor }}</p>
+                        <p class="small text-muted mb-3">{{ produto.descricao|truncatewords:20 }}</p>
+                        <a class="btn btn-ml-primary mt-auto w-100"
+                           href="{{ produto.get_absolute_url }}">
+                            Comprar
+                        </a>
+                    </div>
+                </article>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="bg-white rounded-3 shadow-sm p-5 text-center">
+                    {% if query %}
+                        <p class="h5 mb-2">Nenhum produto encontrado para "{{ query }}".</p>
+                        <a class="btn btn-ml-primary mt-2" href="{% url 'loja:lista' %}">Ver todos os produtos</a>
+                    {% else %}
+                        <p class="h5 mb-2">A loja ainda está vazia.</p>
+                        <p class="text-secondary mb-3">Entre no painel administrativo para cadastrar seus primeiros produtos e fotos.</p>
+                        <a class="btn btn-ml-primary" href="{% url 'admin:index' %}">Ir para o Admin</a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

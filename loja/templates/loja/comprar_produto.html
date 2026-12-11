@@ -1,0 +1,105 @@
+{% extends "loja/base.html" %}
+
+{% block title %}{{ produto.nome }} | Mercado Preso{% endblock %}
+
+{% block content %}
+<section class="container py-4">
+    <div class="mb-3">
+        <a class="text-decoration-none fw-medium" href="{% url 'loja:lista' %}">
+            &larr; Voltar para os produtos
+        </a>
+    </div>
+
+    <div class="bg-white rounded-3 shadow-sm p-4 p-md-5">
+        <div class="row align-items-start g-4">
+            <div class="col-md-5">
+                <div class="ratio ratio-1x1 ml-cover-box rounded-3 overflow-hidden">
+                    {% include "loja/_imagem_produto.html" with produto=produto %}
+                </div>
+            </div>
+
+            <div class="col-md-7">
+                <div class="border rounded-3 p-4">
+                    <span class="badge text-bg-light border text-secondary mb-2">
+                        Novo &bull; Em estoque
+                    </span>
+                    <h1 class="h2 fw-bold mb-1">{{ produto.nome }}</h1>
+                    <p class="text-secondary mb-3">Vendido por <strong>{{ produto.vendedor }}</strong></p>
+
+                    <p class="display-6 fw-normal mb-1">R$ {{ produto.preco }}</p>
+                    <p class="ml-free-shipping mb-4">
+                        <i class="bi bi-truck me-1"></i>Frete grátis para todo o Brasil
+                    </p>
+
+                    <h2 class="h6 fw-bold text-uppercase text-secondary">Descrição</h2>
+                    <p class="mb-4">{{ produto.descricao }}</p>
+
+                    <div class="d-grid gap-2 d-sm-flex">
+                        <button type="button" class="btn btn-ml-primary btn-lg flex-fill" data-bs-toggle="modal" data-bs-target="#modalCompra">
+                            Comprar agora
+                        </button>
+                        <a class="btn btn-outline-secondary btn-lg" href="{% url 'loja:lista' %}">
+                            Continuar explorando
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalCompra" tabindex="-1" aria-labelledby="modalCompraLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-3 shadow">
+                <div class="modal-header border-0 pb-0">
+                    <h2 class="h5 fw-bold mb-0" id="modalCompraLabel">Pedido selecionado</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body pt-3">
+                    <p class="mb-2">
+                        <strong>{{ produto.nome }}</strong> (R$ {{ produto.preco }})
+                    </p>
+                    <p class="text-secondary mb-0">
+                        Pedido selecionado! Obrigado por comprar no Mercado Preso.
+                    </p>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-ml-primary" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="mt-5" aria-label="Destaques da loja">
+        <div id="produtoCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4500">
+            <div class="carousel-inner rounded-3 overflow-hidden shadow-sm">
+                <div class="carousel-item active">
+                    <div class="bg-primary text-white" style="padding: 3rem 5rem;">
+                        <h2>Ofertas todos os dias</h2>
+                        <p class="mb-0">Novidades em camisetas estampadas, canecas criativas e presentes exclusivos.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="bg-success text-white" style="padding: 3rem 5rem;">
+                        <h2>Entrega rápida e segura</h2>
+                        <p class="mb-0">Embalagem reforçada para seu pedido chegar impecável na sua casa.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="bg-dark text-white" style="padding: 3rem 5rem;">
+                        <h2>Qualidade garantida</h2>
+                        <p class="mb-0">Algodão macio e cerâmica de alto brilho com estampas duráveis.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#produtoCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#produtoCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Próximo</span>
+            </button>
+        </div>
+    </section>
+</section>
+{% endblock %}
